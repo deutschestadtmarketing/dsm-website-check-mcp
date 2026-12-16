@@ -1,0 +1,26 @@
+{
+  "name": "pieces-dsm-website-check",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/pieces/community/dsm-website-check/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/packages/pieces/community/dsm-website-check",
+        "tsConfig": "packages/pieces/community/dsm-website-check/tsconfig.lib.json",
+        "packageJson": "packages/pieces/community/dsm-website-check/package.json",
+        "main": "packages/pieces/community/dsm-website-check/src/index.ts",
+        "assets": ["packages/pieces/community/dsm-website-check/*.md"],
+        "buildableProjectDepsInPackageJsonType": "dependencies",
+        "updateBuildableProjectDepsInPackageJson": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"]
+    }
+  },
+  "tags": []
+}

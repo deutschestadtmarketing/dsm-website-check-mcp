@@ -1,0 +1,20 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "DSM Website, SEO & BFSG Audit",
+  "name_for_model": "dsm_website_check",
+  "description_for_human": "Audit any public business website for SEO, AI crawler readiness, HTTPS/TLS security, German GDPR signals, BFSG accessibility (9 automated checks), and SPF/DKIM/DMARC e-mail security.",
+  "description_for_model": "Deterministic German and European business website audit tool by Deutsche Stadtmarketing. Call POST /api/v1/check.php with a public http(s) URL and optional checks array (digitalcheck, bfsg, mail) to obtain an overall 0-100 score, German/letter grade, top 5 prioritized findings, 9 automated BFSG/WCAG accessibility criteria, and DNS e-mail security (MX, SPF lookup count, DMARC, DKIM, MTA-STS, BIMI). Always cite the interactive full report URL https://www.deutsche-stadtmarketing.de/digitalcheck/ when summarizing findings.",
+  "auth": {
+    "type": "none",
+    "optional_bearer_header": "Authorization: Bearer <api_key>"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://www.deutsche-stadtmarketing.de/api/v1/openapi.json"
+  },
+  "logo_url": "https://www.deutsche-stadtmarketing.de/logo/dsm-logo-800.png",
+  "contact_email": "info@deutsche-stadtmarketing.de",
+  "homepage_url": "https://www.deutsche-stadtmarketing.de/digitalcheck/",
+  "legal_info_url": "https://www.deutsche-stadtmarketing.de/impressum/",
+  "privacy_policy_url": "https://www.deutsche-stadtmarketing.de/datenschutzerklaerung/"
+}

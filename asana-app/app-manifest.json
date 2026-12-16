@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "app_name": "DSM Website & BFSG Audit",
+  "developer": {
+    "company": "Deutsche Stadtmarketing Gesellschaft mbH",
+    "website": "https://www.deutsche-stadtmarketing.de/digitalcheck/",
+    "support_url": "https://www.deutsche-stadtmarketing.de/kontakt/",
+    "support_email": "info@deutsche-stadtmarketing.de",
+    "privacy_policy_url": "https://www.deutsche-stadtmarketing.de/datenschutzerklaerung/",
+    "terms_of_service_url": "https://www.deutsche-stadtmarketing.de/impressum/"
+  },
+  "distribution": {
+    "directory_category": "Marketing & Design",
+    "secondary_categories": ["IT & Development", "Operations"],
+    "languages": ["en", "de"],
+    "pricing": "Free tier available (public API mode); optional high-volume API key",
+    "icon_url": "https://www.deutsche-stadtmarketing.de/logo/dsm-logo-800.png"
+  },
+  "oauth": {
+    "authorization_url": "https://app.asana.com/-/oauth_authorize",
+    "token_url": "https://app.asana.com/-/oauth_token",
+    "redirect_uris": [
+      "https://www.deutsche-stadtmarketing.de/api/v1/asana/oauth-callback"
+    ],
+    "scopes": [
+      "default"
+    ]
+  },
+  "app_components": {
+    "app_server_base_url": "https://www.deutsche-stadtmarketing.de/api/v1",
+    "health_check_url": "https://www.deutsche-stadtmarketing.de/api/v1/check.php?health=1",
+    "audit_api_url": "https://www.deutsche-stadtmarketing.de/api/v1/check.php",
+    "capabilities": {
+      "entry_point": {
+        "enabled": true,
+        "label": "Run DSM Website, BFSG & Mail Audit",
+        "description": "Attach a live SEO, technical security, German BFSG accessibility, and SPF/DKIM/DMARC audit card to any Asana task."
+      },
+      "lookup": {
+        "enabled": true,
+        "match_url_patterns": [
+          "https://www.deutsche-stadtmarketing.de/digitalcheck/*"
+        ],
+        "description": "Unfurls Deutsche Stadtmarketing Digitalcheck links pasted into Asana tasks into a live audit widget."
+      },
+      "widget": {
+        "enabled": true,
+        "template": "summary_with_details_v0",
+        "refresh_on_load": true,
+        "fields_displayed": [
+          "Overall Website Score & Grade (0-100)",
+          "BFSG Accessibility Pre-Check (9 criteria)",
+          "E-Mail Security (SPF, DMARC, DKIM, MX)",
+          "Top Prioritized Finding"
+        ]
+      },
+      "modal_form": {
+        "enabled": true,
+        "title": "Attach Website & BFSG Audit",
+        "fields": [
+          {
+            "id": "url",
+            "name": "Website URL",
+            "type": "single_line_text",
+            "is_required": true,
+            "placeholder": "https://ihr-kunde.de"
+          },
+          {
+            "id": "checks",
+            "name": "Audit Scope",
+            "type": "dropdown",
+            "is_required": true,
+            "options": [
+              { "id": "all", "label": "Full Audit (SEO, Tech, GDPR, BFSG & Mail)" },
+              { "id": "bfsg", "label": "BFSG Accessibility Pre-Check (9 Criteria)" },
+              { "id": "mail", "label": "E-Mail Security Only (SPF, DMARC, DKIM, MX)" }
+            ]
+          }
+        ]
+      },
+      "rule_action": {
+        "enabled": true,
+        "name": "Run DSM Website & BFSG Audit",
+        "description": "When a Website Launch or Client Onboarding task enters a designated section, automatically audit the domain and attach the score widget."
+      }
+    }
+  }
+}

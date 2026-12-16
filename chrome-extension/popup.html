@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DSM Website &amp; BFSG Schnellcheck</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="kopf">
+        <img src="icons/icon48.png" alt="Deutsche Stadtmarketing" class="logo" width="32" height="32" />
+        <div>
+          <h1>Website &amp; BFSG Schnellcheck</h1>
+          <p class="sub">Deutsche Stadtmarketing</p>
+        </div>
+      </header>
+
+      <section class="karte" aria-label="Adresse prüfen">
+        <label class="feld-label" for="url-input">Adresse der Website</label>
+        <input
+          id="url-input"
+          type="url"
+          class="feld-input"
+          placeholder="https://ihr-betrieb.de"
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <div class="checks-reihe" role="group" aria-label="Prüfbereiche">
+          <label class="check-chip">
+            <input type="checkbox" id="chk-digitalcheck" checked />
+            <span>SEO, Technik &amp; Recht</span>
+          </label>
+          <label class="check-chip">
+            <input type="checkbox" id="chk-bfsg" checked />
+            <span>BFSG</span>
+          </label>
+          <label class="check-chip">
+            <input type="checkbox" id="chk-mail" checked />
+            <span>E-Mail</span>
+          </label>
+        </div>
+
+        <div class="aktionen">
+          <button type="button" id="btn-run" class="btn btn-primary">Jetzt prüfen</button>
+          <button type="button" id="btn-open-web" class="btn btn-secondary">Im Digitalcheck öffnen</button>
+        </div>
+      </section>
+
+      <section id="status-box" class="meldung" hidden role="status" aria-live="polite"></section>
+
+      <section id="result-box" class="ergebnis" hidden aria-label="Prüfergebnis">
+        <div class="fazit">
+          <p class="fazit-wert">
+            <strong id="res-score">--</strong> von 100 Punkten · <strong id="res-grade">-</strong>
+          </p>
+          <p id="res-verdict" class="fazit-satz"></p>
+          <p id="res-meta" class="fazit-meta"></p>
+        </div>
+
+        <div class="bereich-liste">
+          <div class="bereich-zeile" id="row-bfsg" hidden>
+            <span class="bereich-name">BFSG-Barrierefreiheit</span>
+            <span class="bereich-wert" id="res-bfsg"></span>
+          </div>
+          <div class="bereich-zeile" id="row-mail" hidden>
+            <span class="bereich-name">E-Mail-Sicherheit</span>
+            <span class="bereich-wert" id="res-mail"></span>
+          </div>
+        </div>
+
+        <div id="findings-wrap" class="befunde" hidden>
+          <h2>Wichtigste offene Punkte</h2>
+          <ul id="findings-list" class="befund-liste"></ul>
+        </div>
+
+        <div class="fuss-links">
+          <a id="link-full" href="https://www.deutsche-stadtmarketing.de/digitalcheck/" target="_blank" rel="noopener noreferrer">
+            Ausführlicher Bericht
+          </a>
+          <a id="link-pricing" href="https://www.deutsche-stadtmarketing.de/preise/" target="_blank" rel="noopener noreferrer">
+            Umsetzung &amp; Preise
+          </a>
+        </div>
+      </section>
+
+      <footer class="fuss">
+        <a href="https://www.deutsche-stadtmarketing.de/digitalcheck/" target="_blank" rel="noopener noreferrer">
+          deutsche-stadtmarketing.de/digitalcheck
+        </a>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "dsm-website-check-zapier",
+  "version": "1.0.0",
+  "description": "Zapier integration for Deutsche Stadtmarketing Website, SEO, BFSG Accessibility & E-Mail Security Audit",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/website_check.test.js"
+  },
+  "dependencies": {
+    "zapier-platform-core": "15.12.0"
+  },
+  "author": "Deutsche Stadtmarketing Gesellschaft mbH",
+  "license": "MIT"
+}

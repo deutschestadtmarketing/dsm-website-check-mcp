@@ -1,0 +1,52 @@
+{
+  "name": "@deutschestadtmarketing/dsm-website-check-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for Deutsche Stadtmarketing Website, SEO, BFSG Accessibility & E-Mail Security Audits (deutsche-stadtmarketing.de)",
+  "license": "MIT",
+  "type": "module",
+  "author": "Deutsche Stadtmarketing Gesellschaft mbH <info@deutsche-stadtmarketing.de>",
+  "homepage": "https://www.deutsche-stadtmarketing.de/digitalcheck/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deutschestadtmarketing/dsm-website-check-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "seo",
+    "bfsg",
+    "wcag",
+    "accessibility",
+    "spf",
+    "dkim",
+    "dmarc",
+    "website-audit",
+    "deutsche-stadtmarketing"
+  ],
+  "main": "dist/index.js",
+  "bin": {
+    "dsm-website-check-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test:zapier": "node --test zapier-app/test/website_check.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
