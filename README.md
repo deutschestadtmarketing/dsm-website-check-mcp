@@ -1,5 +1,7 @@
 # dsm-website-check-mcp
 
+[![deutschestadtmarketing/dsm-website-check-mcp MCP server](https://glama.ai/mcp/servers/deutschestadtmarketing/dsm-website-check-mcp/badges/score.svg)](https://glama.ai/mcp/servers/deutschestadtmarketing/dsm-website-check-mcp)
+
 Open-source **Model Context Protocol (MCP) server**, automation integrations (**Zapier**, **Asana**, **Activepieces**, **Grok Build**), **Chrome Extension (MV3)**, and **open research datasets** for the **Deutsche Stadtmarketing** Website, SEO, BFSG Accessibility & E-Mail Security Audit API.
 
 - **Interactive Web Audit (Free, No Signup):** https://www.deutsche-stadtmarketing.de/digitalcheck/
@@ -64,6 +66,15 @@ Optional environment variables:
 3. **`dsm_mail_security_check`**
    - Input: `{ "domain_or_url": "example.de" }`
    - Output: MX provider detection, SPF validation + RFC 7208 DNS lookup count (≤ 10), DMARC policy, common DKIM selectors, MTA-STS, and BIMI.
+
+---
+
+## Try It on Glama
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/deutschestadtmarketing/dsm-website-check-mcp). Before installing it, you can:
+
+- browse its tools and check its quality score on the [listing page](https://glama.ai/mcp/servers/deutschestadtmarketing/dsm-website-check-mcp)
+- test MCP servers online with the [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
