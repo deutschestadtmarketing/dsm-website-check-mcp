@@ -4,24 +4,25 @@ import { httpClient, HttpMethod } from '@activepieces/pieces-common';
 export const DEFAULT_DSM_API_ENDPOINT =
   'https://www.deutsche-stadtmarketing.de/api/v1/check.php';
 
-export interface DsmAuthValue {
+export interface DsmAuthProps {
   apiKey?: string;
   apiBaseUrl?: string;
 }
 
-export function resolveDsmEndpoint(auth?: DsmAuthValue): string {
-  const raw = (auth?.apiBaseUrl || '').trim();
+export function resolveDsmEndpoint(props?: DsmAuthProps): string {
+  const raw = (props?.apiBaseUrl || '').trim();
   if (!raw) return DEFAULT_DSM_API_ENDPOINT;
   if (/\.php(\?|$)/i.test(raw)) return raw;
   return `${raw.replace(/\/+$/, '')}/check.php`;
 }
 
 export const dsmWebsiteCheckAuth = PieceAuth.CustomAuth({
+  displayName: 'Deutsche Stadtmarketing Audit API',
   description:
-    'Optional API key for higher volume limits. Leave API Key empty to use the public demo mode (10 checks/hour). Full interactive report: https://www.deutsche-stadtmarketing.de/digitalcheck/',
+    'Optional API key for higher volume limits. Leave API Key empty to use the free public mode (10 checks/hour). Full interactive report: https://www.deutsche-stadtmarketing.de/digitalcheck/',
   required: false,
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: Property.ShortText({
       displayName: 'API Key (Optional)',
       description:
         'Optional Bearer API key from Deutsche Stadtmarketing. Leave empty for free public mode.',

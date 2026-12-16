@@ -3,7 +3,6 @@ import { httpClient, HttpMethod } from '@activepieces/pieces-common';
 import {
   dsmWebsiteCheckAuth,
   resolveDsmEndpoint,
-  DsmAuthValue,
 } from '../common/auth';
 
 export const runWebsiteCheck = createAction({
@@ -43,8 +42,8 @@ export const runWebsiteCheck = createAction({
     }),
   },
   async run(context) {
-    const auth = context.auth as DsmAuthValue | undefined;
-    const endpoint = resolveDsmEndpoint(auth);
+    const authProps = context.auth?.props;
+    const endpoint = resolveDsmEndpoint(authProps);
     const url = context.propsValue.url.trim();
     const checks =
       context.propsValue.checks && context.propsValue.checks.length > 0
@@ -55,8 +54,8 @@ export const runWebsiteCheck = createAction({
       'Content-Type': 'application/json',
       Accept: 'application/json',
     };
-    if (auth?.apiKey && auth.apiKey.trim()) {
-      headers['Authorization'] = `Bearer ${auth.apiKey.trim()}`;
+    if (authProps?.apiKey && authProps.apiKey.trim()) {
+      headers['Authorization'] = `Bearer ${authProps.apiKey.trim()}`;
     }
 
     const response = await httpClient.sendRequest<Record<string, unknown>>({
