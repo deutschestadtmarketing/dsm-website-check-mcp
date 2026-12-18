@@ -17,6 +17,7 @@ Open-source **Model Context Protocol (MCP) server** (hosted remote HTTPS endpoin
 
 | Folder | Target Ecosystem | Purpose |
 | --- | --- | --- |
+| [`server.json`](./server.json), [`.github/workflows/publish-mcp-registry.yml`](./.github/workflows/publish-mcp-registry.yml) | **Official MCP Registry** | Registry entry `io.github.deutschestadtmarketing/dsm-website-check` for the remote server and the GitHub Actions workflow that publishes it |
 | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json), [`mcp.json`](./mcp.json), [`skills/`](./skills/), [`assets/`](./assets/) | **Cursor / Grok Marketplace** | Plugin manifest, remote HTTPS MCP server entry, audit skill (`dsm-website-audit`) and logo |
 | `src/` (`dist/`) | **MCP (Claude Desktop, Cursor, Windsurf, VS Code, Codex)** | Local stdio MCP server exposing `dsm_website_check`, `dsm_bfsg_check`, and `dsm_mail_security_check` (optional; the hosted remote server offers the same tools) |
 | [`zapier-app/`](./zapier-app/) | **Zapier Platform** | Full Zapier CLI app (`Run Website, SEO & BFSG Audit`), tests & EN/DE listing copy |
@@ -90,6 +91,22 @@ Clients that want their own rate limit per user can connect via OAuth 2.0 Author
 
 An invalid token is answered with `401` and `WWW-Authenticate: Bearer … resource_metadata="…/.well-known/oauth-protected-resource"`, so MCP clients can start the OAuth flow by themselves.
 
+### Official MCP Registry
+
+The remote server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.deutschestadtmarketing/dsm-website-check`. MCP clients and sub-registries that read the registry pick it up from there.
+
+```bash
+curl -sS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.deutschestadtmarketing/dsm-website-check&version=latest"
+```
+
+The entry is defined in [`server.json`](./server.json) (schema `2025-12-11`, one `streamable-http` remote, no package). The workflow [`publish-mcp-registry.yml`](./.github/workflows/publish-mcp-registry.yml) validates the file, checks that the remote server answers `tools/list` and publishes via GitHub Actions OIDC, so no registry secret is stored in this repository.
+
+To publish a new version, raise `version` in `server.json` (a published version cannot be changed), push to `main` and run:
+
+```bash
+gh workflow run publish-mcp-registry.yml --repo deutschestadtmarketing/dsm-website-check-mcp
+```
+
 ---
 
 ## Local stdio MCP Server (optional)
@@ -118,8 +135,8 @@ Add to your MCP configuration (`claude_desktop_config.json` or `.cursor/mcp.json
 ```
 
 Optional environment variables:
-- `DSM_API_BASE` — Defaults to `https://www.deutsche-stadtmarketing.de/api/v1/check.php` (override e.g. to `http://127.0.0.1:8787/api/v1/check.php` for local testing).
-- `DSM_API_KEY` — Optional Bearer API key for higher rate limits (leave unset for the free public mode: 10 checks/hour per IP).
+- `DSM_API_BASE`: defaults to `https://www.deutsche-stadtmarketing.de/api/v1/check.php` (override e.g. to `http://127.0.0.1:8787/api/v1/check.php` for local testing).
+- `DSM_API_KEY`: optional Bearer API key for higher rate limits (leave unset for the free public mode: 10 checks/hour per IP).
 
 ### 3. Available MCP Tools (identical in the remote server)
 

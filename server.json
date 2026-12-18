@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.deutschestadtmarketing/dsm-website-check",
+  "title": "Deutsche Stadtmarketing Website & BFSG Check",
+  "description": "Website, SEO, BFSG/WCAG accessibility and SPF/DKIM/DMARC e-mail security audits (DE/AT/CH)",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.deutsche-stadtmarketing.de/digitalcheck/",
+  "repository": {
+    "url": "https://github.com/deutschestadtmarketing/dsm-website-check-mcp",
+    "source": "github",
+    "id": "1498547165"
+  },
+  "icons": [
+    {
+      "src": "https://www.deutsche-stadtmarketing.de/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.deutsche-stadtmarketing.de/api/mcp.php"
+    }
+  ]
+}
