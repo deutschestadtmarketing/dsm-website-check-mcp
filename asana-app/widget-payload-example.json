@@ -1,53 +1,43 @@
 {
   "template": "summary_with_details_v0",
   "metadata": {
-    "title": "DSM Audit: musterpraxis-beispiel.de (78 / 100, Gut)",
-    "subtitle": "Website-Launch / Kunden-Audit · Geprüft über Deutsche Stadtmarketing API v1",
+    "title": "DSM Audit: deutsche-stadtmarketing.de · 97/100 (Note A)",
+    "subtitle": "BFSG 9/9 · Mail OK · Live-Prüfung",
     "subicon_url": "https://www.deutsche-stadtmarketing.de/logo/dsm-logo-800.png",
     "fields": [
       {
         "name": "Website-Score",
         "type": "pill",
-        "text": "78 / 100 (Grade B · Gut)",
+        "text": "97/100 · Note A (Sehr gut)",
         "color": "green"
       },
       {
         "name": "BFSG-Barrierefreiheit",
         "type": "pill",
-        "text": "8 / 9 bestanden (Hinweis)",
-        "color": "yellow-orange"
-      },
-      {
-        "name": "E-Mail-Sicherheit (DNS)",
-        "type": "pill",
-        "text": "OK · SPF ~all · DMARC p=quarantine · DKIM",
+        "text": "9/9 bestanden",
         "color": "green"
       },
       {
-        "name": "Top-Befund #1 (Priorität hoch)",
-        "type": "text_with_icon",
-        "text": "Schriften ohne Google-Server: fonts.googleapis.com im Quelltext -> Schriften lokal auf dem eigenen Server einbinden"
+        "name": "E-Mail-Sicherheit",
+        "type": "pill",
+        "text": "SPF ~all · DMARC none · DKIM ok",
+        "color": "green"
       },
       {
-        "name": "Top-Befund #2",
+        "name": "Top-Befund",
         "type": "text_with_icon",
-        "text": "Erklärung zur Barrierefreiheit verlinkt: Kein Link auf der Startseite gefunden -> Link im Fußbereich ergänzen"
+        "text": "Titel in der Google-Trefferliste"
       },
       {
-        "name": "Technik & KI-Lesbarkeit",
-        "type": "text_with_icon",
-        "text": "HTTPS aktiv · SSL noch 74 Tage · TTFB 0,21 s · XML-Sitemap OK · KI-Crawler (ChatGPT, Claude, Perplexity) erlaubt"
-      },
-      {
-        "name": "Vollständiger Bericht",
-        "type": "text_with_icon",
-        "text": "https://www.deutsche-stadtmarketing.de/digitalcheck/"
+        "name": "Geprüft",
+        "type": "datetime_with_icon",
+        "datetime": "2026-12-18T01:16:11.000Z"
       }
     ],
     "footer": {
       "footer_type": "custom_text",
-      "icon_url": "https://www.deutsche-stadtmarketing.de/logo/dsm-logo-800.png",
-      "text": "Deutsche Stadtmarketing · Preise & Umsetzung: deutsche-stadtmarketing.de/preise/"
+      "text": "Deutsche Stadtmarketing · Digitalcheck",
+      "icon_url": "https://www.deutsche-stadtmarketing.de/logo/dsm-logo-800.png"
     }
   }
 }

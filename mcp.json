@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "dsm-website-check": {
+      "url": "https://www.deutsche-stadtmarketing.de/api/mcp.php"
+    }
+  }
+}

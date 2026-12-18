@@ -29,8 +29,8 @@ This specification documents how **DSM Website & BFSG Audit** integrates with As
 | Grant Type | `authorization_code` (with PKCE `S256` recommended) |
 | Refresh Grant | `refresh_token` |
 | Requested Scopes | Minimal (`default`, scoped strictly to reading/attaching widgets on user-selected tasks) |
-| Redirect URI | `https://www.deutsche-stadtmarketing.de/api/v1/asana/oauth-callback` |
-| Token Storage | Encrypted server-side outside webroot; never exposed to client browsers |
+| Redirect URI | `https://www.deutsche-stadtmarketing.de/api/asana/callback.php` (also the App Components Authentication URL) |
+| Token Storage | None. The code is exchanged once to confirm the login (only if the client secret is configured), Asana tokens are discarded immediately |
 
 ### Required Auth Verification Checks
 - Verify `state` parameter on OAuth callback (CSRF protection).
@@ -45,10 +45,25 @@ This specification documents how **DSM Website & BFSG Audit** integrates with As
 | --- | --- | --- |
 | **Attach Resource / Form Metadata** | `GET` | Returns modal form asking for `url` and `checks` (`all`, `bfsg`, `mail`). |
 | **On Submit Callback** | `POST` | Validates URL against SSRF policy via `/api/v1/check.php`, creates an Asana resource attachment URL `https://www.deutsche-stadtmarketing.de/digitalcheck/?url=<encoded>`, returns `{ resource_name, resource_url }`. |
-| **Get Widget Metadata** | `GET` | Calls `/api/v1/check.php` (cached short-term per URL, e.g. 15 min) and maps JSON response to `summary_with_details_v0` widget schema (see `widget-payload-example.json`). |
+| **Get Widget Metadata** | `GET` | Runs the audit (cached 5 min per target; up to 24 h the last card is returned instantly and refreshed in the background) and maps it to `summary_with_details_v0` (see `widget-payload-example.json`). |
 | **Rule Action (`Run DSM Audit`)** | `POST` | Reads URL from a mapped Asana custom field or task description, runs `/api/v1/check.php`, attaches the widget, and optionally posts a concise summary comment. |
 
 ---
+
+## 3a. Live Endpoints (enter these in the Asana developer console)
+
+| Console field | URL |
+| --- | --- |
+| OAuth redirect URL | `https://www.deutsche-stadtmarketing.de/api/asana/callback.php` |
+| Authentication URL | `https://www.deutsche-stadtmarketing.de/api/asana/callback.php` |
+| Modal form: Form metadata URL | `https://www.deutsche-stadtmarketing.de/api/asana/form.php` |
+| Modal form: on submit (returned in the form metadata) | `https://www.deutsche-stadtmarketing.de/api/asana/attach.php` |
+| Lookup: Resource attach URL | `https://www.deutsche-stadtmarketing.de/api/asana/attach.php` |
+| Lookup: Resource typeahead URL | `https://www.deutsche-stadtmarketing.de/api/asana/lookup.php` |
+| Widget: Widget metadata URL | `https://www.deutsche-stadtmarketing.de/api/asana/metadata.php` |
+| Widget: Match URL pattern | `https:\/\/www\.deutsche-stadtmarketing\.de\/digitalcheck\/\?url=.*` |
+
+Implementation: `dsm-website-final/public/api/asana/` (PHP 8.3). The request signature (`x-asana-request-signature`, HMAC-SHA256 with the client secret over the GET query string or the POST `data` field) and `expires_at` are enforced as soon as `/var/www/vhosts/deutsche-stadtmarketing.de/.dsm-asana.secret` exists (or env `DSM_ASANA_CLIENT_SECRET`). The authentication popup runs Asana OAuth with `state` (bound to an HttpOnly cookie) and PKCE `S256`, then calls `window.opener.postMessage("success", "https://app.asana.com")`. Rule actions are not implemented yet.
 
 ## 4. Data Minimization & Privacy (Asana App Review Readiness)
 

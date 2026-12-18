@@ -1,0 +1,14 @@
+{
+  "name": "dsm-website-check",
+  "version": "1.1.0",
+  "description": "Website, SEO, AI crawler, German GDPR, BFSG accessibility and SPF/DKIM/DMARC e-mail security audits for any public website, by Deutsche Stadtmarketing GmbH. Connects to a hosted, read-only remote MCP server (no API key needed) with three tools: full website audit, BFSG/WCAG accessibility pre-check and e-mail DNS security check.",
+  "author": {
+    "name": "Deutsche Stadtmarketing GmbH",
+    "email": "philipp.kant@deutsche-stadtmarketing.de"
+  },
+  "homepage": "https://www.deutsche-stadtmarketing.de/digitalcheck/",
+  "repository": "https://github.com/deutschestadtmarketing/dsm-website-check-mcp",
+  "license": "MIT",
+  "keywords": ["seo", "audit", "accessibility", "bfsg", "wcag", "gdpr", "email-security", "dmarc", "mcp"],
+  "logo": "assets/logo.svg"
+}

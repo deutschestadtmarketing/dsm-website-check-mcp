@@ -2,11 +2,12 @@
 
 [![deutschestadtmarketing/dsm-website-check-mcp MCP server](https://glama.ai/mcp/servers/deutschestadtmarketing/dsm-website-check-mcp/badges/score.svg)](https://glama.ai/mcp/servers/deutschestadtmarketing/dsm-website-check-mcp)
 
-Open-source **Model Context Protocol (MCP) server**, automation integrations (**Zapier**, **Asana**, **Activepieces**, **Grok Build**), **Chrome Extension (MV3)**, and **open research datasets** for the **Deutsche Stadtmarketing** Website, SEO, BFSG Accessibility & E-Mail Security Audit API.
+Open-source **Model Context Protocol (MCP) server** (hosted remote HTTPS endpoint and local stdio), **Cursor / Grok Marketplace plugin**, automation integrations (**Zapier**, **Asana**, **Activepieces**, **Grok Build**), **Chrome Extension (MV3)**, and **open research datasets** for the **Deutsche Stadtmarketing** Website, SEO, BFSG Accessibility & E-Mail Security Audit API.
 
 - **Interactive Web Audit (Free, No Signup):** https://www.deutsche-stadtmarketing.de/digitalcheck/
 - **BFSG Accessibility Check:** https://www.deutsche-stadtmarketing.de/kostenlose-barrierefreiheitspruefung/
 - **E-Mail Security Check (SPF/DKIM/DMARC):** https://www.deutsche-stadtmarketing.de/e-mail-check/
+- **Remote MCP Server (Streamable HTTP):** `https://www.deutsche-stadtmarketing.de/api/mcp.php`
 - **REST API v1 & OpenAPI 3.1.0 Spec:** `https://www.deutsche-stadtmarketing.de/api/v1/openapi.json`
 - **Services & Pricing:** https://www.deutsche-stadtmarketing.de/preise/
 
@@ -16,7 +17,8 @@ Open-source **Model Context Protocol (MCP) server**, automation integrations (**
 
 | Folder | Target Ecosystem | Purpose |
 | --- | --- | --- |
-| `src/` (`dist/`) | **MCP (Claude Desktop, Cursor, Windsurf, VS Code, Codex)** | Stdio MCP server exposing `dsm_website_check`, `dsm_bfsg_check`, and `dsm_mail_security_check` |
+| [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json), [`mcp.json`](./mcp.json), [`skills/`](./skills/), [`assets/`](./assets/) | **Cursor / Grok Marketplace** | Plugin manifest, remote HTTPS MCP server entry, audit skill (`dsm-website-audit`) and logo |
+| `src/` (`dist/`) | **MCP (Claude Desktop, Cursor, Windsurf, VS Code, Codex)** | Local stdio MCP server exposing `dsm_website_check`, `dsm_bfsg_check`, and `dsm_mail_security_check` (optional; the hosted remote server offers the same tools) |
 | [`zapier-app/`](./zapier-app/) | **Zapier Platform** | Full Zapier CLI app (`Run Website, SEO & BFSG Audit`), tests & EN/DE listing copy |
 | [`asana-app/`](./asana-app/) | **Asana App Components** | Asana App Components manifest, OAuth 2.0 spec, live task widget payload & review copy |
 | [`activepieces-piece/`](./activepieces-piece/) | **Activepieces Community Piece** | Upstream-ready `packages/pieces/community/dsm-website-check/` piece |
@@ -26,7 +28,71 @@ Open-source **Model Context Protocol (MCP) server**, automation integrations (**
 
 ---
 
-## Quick Start: MCP Server
+## Remote MCP Server (HTTPS, recommended)
+
+The same three tools run as a hosted, read-only MCP server. No installation, no API key:
+
+```
+https://www.deutsche-stadtmarketing.de/api/mcp.php
+```
+
+- **Transport:** MCP Streamable HTTP (JSON responses, JSON-RPC 2.0 with batch support). Protocol versions `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05`.
+- **Tools:** `dsm_website_check`, `dsm_bfsg_check`, `dsm_mail_security_check` (all `readOnlyHint: true`). Results come as Markdown text plus `structuredContent` with the full audit data and a link to the interactive report.
+- **Authentication:** optional. Without a token, 10 tool calls per hour per IP are free (`initialize`, `tools/list` and `ping` do not count). An OAuth 2.0 access token or a DSM API key raises the limit.
+- **Security:** only public `http(s)` targets on ports 80/443; private, loopback, link-local and reserved networks are blocked, with DNS pinning on every redirect hop. Nothing is stored.
+
+### Cursor / Grok Marketplace plugin
+
+This repository is a plugin as described in the [plugin reference](https://cursor.com/docs/reference/plugins):
+
+| File | Purpose |
+| --- | --- |
+| [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Manifest (`name: dsm-website-check`, version, author, logo) |
+| [`mcp.json`](./mcp.json) | Remote MCP server entry with the public HTTPS URL (no local process) |
+| [`skills/dsm-website-audit/SKILL.md`](./skills/dsm-website-audit/SKILL.md) | Skill: which tool to use when, how to read the result and how to present prioritized actions |
+| [`assets/logo.svg`](./assets/logo.svg) | Plugin logo |
+
+Install it from the marketplace, or add the server by hand to `.cursor/mcp.json` (Cursor) or any MCP client that supports remote servers:
+
+```json
+{
+  "mcpServers": {
+    "dsm-website-check": {
+      "url": "https://www.deutsche-stadtmarketing.de/api/mcp.php"
+    }
+  }
+}
+```
+
+### Claude, ChatGPT and other connectors
+
+- **Claude (custom connector):** add `https://www.deutsche-stadtmarketing.de/api/mcp.php` as remote MCP server URL.
+- **ChatGPT (developer mode connector):** use the same URL; authentication "No authentication" works, "OAuth" is supported as well (dynamic client registration).
+- **Quick test with curl:**
+
+```bash
+curl -sS https://www.deutsche-stadtmarketing.de/api/mcp.php \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"dsm_mail_security_check","arguments":{"domain_or_url":"example.de"}}}'
+```
+
+### OAuth 2.0 (optional)
+
+Clients that want their own rate limit per user can connect via OAuth 2.0 Authorization Code with PKCE (`S256`), refresh tokens and dynamic client registration (RFC 7591). Scope: `audit:read` (read-only website, SEO, BFSG and e-mail checks; no access to accounts or personal data).
+
+| Metadata / endpoint | URL |
+| --- | --- |
+| Protected resource metadata (RFC 9728) | `https://www.deutsche-stadtmarketing.de/.well-known/oauth-protected-resource` |
+| Authorization server metadata (RFC 8414) | `https://www.deutsche-stadtmarketing.de/.well-known/oauth-authorization-server` |
+| Authorization endpoint | `https://www.deutsche-stadtmarketing.de/api/oauth/authorize.php` |
+| Token endpoint | `https://www.deutsche-stadtmarketing.de/api/oauth/token.php` |
+| Dynamic client registration | `https://www.deutsche-stadtmarketing.de/api/oauth/register.php` |
+
+An invalid token is answered with `401` and `WWW-Authenticate: Bearer … resource_metadata="…/.well-known/oauth-protected-resource"`, so MCP clients can start the OAuth flow by themselves.
+
+---
+
+## Local stdio MCP Server (optional)
 
 ### 1. Build Locally
 ```bash
@@ -55,7 +121,7 @@ Optional environment variables:
 - `DSM_API_BASE` — Defaults to `https://www.deutsche-stadtmarketing.de/api/v1/check.php` (override e.g. to `http://127.0.0.1:8787/api/v1/check.php` for local testing).
 - `DSM_API_KEY` — Optional Bearer API key for higher rate limits (leave unset for the free public mode: 10 checks/hour per IP).
 
-### 3. Available MCP Tools
+### 3. Available MCP Tools (identical in the remote server)
 
 1. **`dsm_website_check`**
    - Input: `{ "url": "https://example.de", "checks": ["digitalcheck", "bfsg", "mail"] }`

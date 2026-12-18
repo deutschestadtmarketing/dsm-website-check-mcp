@@ -11,8 +11,14 @@
   },
   "distribution": {
     "directory_category": "Marketing & Design",
-    "secondary_categories": ["IT & Development", "Operations"],
-    "languages": ["en", "de"],
+    "secondary_categories": [
+      "IT & Development",
+      "Operations"
+    ],
+    "languages": [
+      "en",
+      "de"
+    ],
     "pricing": "Free tier available (public API mode); optional high-volume API key",
     "icon_url": "https://www.deutsche-stadtmarketing.de/logo/dsm-logo-800.png"
   },
@@ -20,14 +26,16 @@
     "authorization_url": "https://app.asana.com/-/oauth_authorize",
     "token_url": "https://app.asana.com/-/oauth_token",
     "redirect_uris": [
-      "https://www.deutsche-stadtmarketing.de/api/v1/asana/oauth-callback"
+      "https://www.deutsche-stadtmarketing.de/api/asana/callback.php"
     ],
+    "pkce": "S256",
     "scopes": [
       "default"
-    ]
+    ],
+    "note": "Client secret lives only in /var/www/vhosts/deutsche-stadtmarketing.de/.dsm-asana.secret (outside the webroot) or env DSM_ASANA_CLIENT_SECRET. Codes are exchanged once to confirm the login; Asana tokens are discarded, nothing is stored."
   },
   "app_components": {
-    "app_server_base_url": "https://www.deutsche-stadtmarketing.de/api/v1",
+    "app_server_base_url": "https://www.deutsche-stadtmarketing.de/api/asana",
     "health_check_url": "https://www.deutsche-stadtmarketing.de/api/v1/check.php?health=1",
     "audit_api_url": "https://www.deutsche-stadtmarketing.de/api/v1/check.php",
     "capabilities": {
@@ -39,9 +47,9 @@
       "lookup": {
         "enabled": true,
         "match_url_patterns": [
-          "https://www.deutsche-stadtmarketing.de/digitalcheck/*"
+          "https://www.deutsche-stadtmarketing.de/digitalcheck/?url=*"
         ],
-        "description": "Unfurls Deutsche Stadtmarketing Digitalcheck links pasted into Asana tasks into a live audit widget."
+        "description": "Paste a website address or a Deutsche Stadtmarketing Digitalcheck link; the typeahead offers the audit, attach runs it and adds the live widget."
       },
       "widget": {
         "enabled": true,
@@ -52,37 +60,49 @@
           "BFSG Accessibility Pre-Check (9 criteria)",
           "E-Mail Security (SPF, DMARC, DKIM, MX)",
           "Top Prioritized Finding"
-        ]
+        ],
+        "cache": "5 minutes per target; up to 24 hours the last card is shown instantly and re-checked in the background"
       },
       "modal_form": {
         "enabled": true,
-        "title": "Attach Website & BFSG Audit",
+        "title": "DSM Website & BFSG Audit",
         "fields": [
           {
-            "id": "url",
-            "name": "Website URL",
-            "type": "single_line_text",
-            "is_required": true,
-            "placeholder": "https://ihr-kunde.de"
+            "id": "hinweis",
+            "type": "static_text",
+            "name": "Prüft SEO, Technik, Recht, BFSG und E-Mail."
           },
           {
-            "id": "checks",
-            "name": "Audit Scope",
-            "type": "dropdown",
+            "id": "url",
+            "name": "Website-URL prüfen, z. B. https://example.de",
+            "type": "single_line_text",
             "is_required": true,
-            "options": [
-              { "id": "all", "label": "Full Audit (SEO, Tech, GDPR, BFSG & Mail)" },
-              { "id": "bfsg", "label": "BFSG Accessibility Pre-Check (9 Criteria)" },
-              { "id": "mail", "label": "E-Mail Security Only (SPF, DMARC, DKIM, MX)" }
-            ]
+            "placeholder": "https://example.de"
           }
         ]
       },
       "rule_action": {
-        "enabled": true,
+        "enabled": false,
         "name": "Run DSM Website & BFSG Audit",
-        "description": "When a Website Launch or Client Onboarding task enters a designated section, automatically audit the domain and attach the score widget."
+        "description": "When a Website Launch or Client Onboarding task enters a designated section, automatically audit the domain and attach the score widget.",
+        "status": "planned, not implemented yet"
       }
+    },
+    "console_urls": {
+      "authentication_url": "https://www.deutsche-stadtmarketing.de/api/asana/callback.php",
+      "modal_form.form_metadata_url": "https://www.deutsche-stadtmarketing.de/api/asana/form.php",
+      "modal_form.on_submit_callback": "https://www.deutsche-stadtmarketing.de/api/asana/attach.php",
+      "lookup.resource_attach_url": "https://www.deutsche-stadtmarketing.de/api/asana/attach.php",
+      "lookup.resource_typeahead_url": "https://www.deutsche-stadtmarketing.de/api/asana/lookup.php",
+      "widget.widget_metadata_url": "https://www.deutsche-stadtmarketing.de/api/asana/metadata.php",
+      "widget.match_url_pattern": "https:\\/\\/www\\.deutsche-stadtmarketing\\.de\\/digitalcheck\\/\\?url=.*"
     }
+  },
+  "security": {
+    "request_signature": "x-asana-request-signature = HMAC-SHA256(client secret, GET query string / POST data field), enforced as soon as the secret file exists",
+    "expires_at": "rejected when in the past (required for signed requests)",
+    "cors_origin": "https://app.asana.com",
+    "ssrf": "all audits via v1_execute_audit() from /api/v1/check.php (public http(s) targets only, IP pinning per hop)",
+    "rate_limit": "signed requests: 120 audits per hour per Asana workspace; unsigned: 10 per hour per IP (shared with /api/v1/check.php)"
   }
 }
