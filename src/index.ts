@@ -226,6 +226,13 @@ server.tool(
       .optional()
       .describe('Optional subset of checks to run. Defaults to ["digitalcheck", "bfsg", "mail"].'),
   },
+  {
+    title: "Website, SEO & BFSG Audit",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
   async ({ url, checks }) => {
     try {
       const result = await callDsmApi(url, checks ?? ["digitalcheck", "bfsg", "mail"]);
@@ -247,6 +254,13 @@ server.tool(
   {
     url: z.string().min(3).describe("Public website URL or domain to check for BFSG accessibility criteria, e.g. https://example.de"),
   },
+  {
+    title: "BFSG Accessibility Pre-Check",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
   async ({ url }) => {
     try {
       const result = await callDsmApi(url, ["bfsg"]);
@@ -267,6 +281,13 @@ server.tool(
   "Check domain e-mail authentication and deliverability via public DNS records: MX records, mail provider detection, SPF (including RFC 7208 DNS lookup count <= 10), DMARC policy, common DKIM selectors, MTA-STS, and BIMI.",
   {
     domain_or_url: z.string().min(3).describe("Public domain or website URL to check DNS e-mail security for, e.g. example.de or https://example.de"),
+  },
+  {
+    title: "E-Mail Security Check (SPF, DKIM, DMARC)",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
   },
   async ({ domain_or_url }) => {
     try {
